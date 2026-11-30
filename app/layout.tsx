@@ -17,8 +17,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan and view sacrament meetings for Cochabamba Ward.",
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description:
+    "Plan, organize, and view sacrament meetings for Cochabamba Ward.",
+  applicationName: "Sacrament Meeting Planner",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, organize, and view sacrament meetings for Cochabamba Ward.",
+    siteName: "Sacrament Meeting Planner",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

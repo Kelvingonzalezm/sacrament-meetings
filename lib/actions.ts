@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import {
     addMeeting,
     updateMeeting,
@@ -33,6 +34,11 @@ const meetingSchema = z.object({
     closingHymnTitle: z.string().min(1, "Closing hymn is required."),
     closingPrayer: z.string().min(1, "Closing prayer is required."),
 });
+
+async function requireAdmin() {
+    const session = await auth();
+    if (!session?.user) redirect("/login");
+}
 
 export type MeetingFormState = {
     errors?: Record<string, string[]>;
@@ -111,6 +117,7 @@ export async function createMeeting(
     _previousState: MeetingFormState,
     formData: FormData,
 ): Promise<MeetingFormState> {
+    await requireAdmin();
     const result = parseMeetingForm(formData);
 
     if (!result.success) {
@@ -133,6 +140,7 @@ export async function updateMeetingAction(
     _previousState: MeetingFormState,
     formData: FormData,
 ): Promise<MeetingFormState> {
+    await requireAdmin();
     const result = parseMeetingForm(formData);
 
     if (!result.success) {
@@ -155,6 +163,7 @@ export async function deleteMeetingAction(
     id: number,
     _formData: FormData,
 ): Promise<void> {
+    await requireAdmin();
     void _formData;
 
     try {
